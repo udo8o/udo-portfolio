@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted fonts via @fontsource — bundled at build time, no
+   external CDN request at runtime or build time. */
+@import "@fontsource/fraunces/300.css";
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/400-italic.css";
+@import "@fontsource/instrument-sans/400.css";
+@import "@fontsource/instrument-sans/500.css";
+@import "@fontsource/instrument-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  --font-fraunces: "Fraunces", serif;
+  --font-instrument-sans: "Instrument Sans", sans-serif;
+  --font-plex-mono: "IBM Plex Mono", monospace;
+}
+
+html,
+body {
+  background-color: #0d0b0a;
+  color: #f3eee7;
+}
+
+body {
+  font-family: var(--font-instrument-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Default browser focus outlines vary by colour and can be nearly
+   invisible against a near-black background. One consistent,
+   on-brand focus style for every interactive element, shown only for
+   keyboard navigation via :focus-visible. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c85643;
+  outline-offset: 3px;
+}
+
+/* Respects the OS-level reduced-motion preference. Carries
+   !important so it overrides both the CSS @keyframes reveal
+   animation and the inline transition-duration the Reveal component
+   sets in JS — one rule covers both motion systems on the site. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
