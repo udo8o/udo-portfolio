@@ -10,15 +10,8 @@ import { DURATION } from "@/lib/motion";
 export default function HomePage() {
   const projects = getAllProjects();
 
-  const featured =
-    projects.find((p) => p.slug === siteConfig.featuredProjectSlug) ??
-    projects[0];
-
-  // Featured project (the hero) plus two Selected Projects below it —
-  // three featured projects total, per the agreed homepage count.
-  const selected = projects
-    .filter((p) => p.slug !== featured.slug)
-    .slice(0, 2);
+  const featured = projects.find((p) => p.slug === siteConfig.featuredProjectSlug) ?? projects[0];
+  const selected = projects.filter((project) => project.featured === true && project.slug !== featured.slug).slice(0, 2);
 
   return (
     <>

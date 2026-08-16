@@ -68,6 +68,9 @@ export interface Project {
   /** For cards and meta descriptions — kept short deliberately. */
   summary: string;
 
+  /** Controls whether this project is surfaced in the homepage featured area. */
+  featured?: boolean;
+
   /**
    * Path under /public, e.g. "/images/projects/fear-and-faith-ii/hero.jpg".
    * Renders as a real image the moment the file exists there;

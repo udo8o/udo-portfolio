@@ -45,10 +45,10 @@ const frontmatterSchema = z.object({
   technologies: z.array(z.string()).optional(),
   accentColor: z.string(),
   summary: z.string(),
+  featured: z.boolean().optional(),
   heroImage: z.string(),
   heroBannerImage: z.string().optional(),
   heroVideo: z.string().optional(),
-  heroLayout: z.enum(["wide", "portrait"]).optional(),
   videoEmbeds: z
     .array(
       z.object({

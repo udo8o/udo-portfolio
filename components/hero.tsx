@@ -36,7 +36,6 @@ export function Hero({ project }: HeroProps) {
               muted
               playsInline
               preload="auto"
-              poster={hasImage ? project.heroImage : undefined}
               className="h-full w-full object-cover"
               style={{ filter: "blur(3px) brightness(0.7) saturate(0.85)" }}
             >

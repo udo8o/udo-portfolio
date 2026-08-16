@@ -108,6 +108,7 @@ export default async function ProjectDetailPage({
   const galleryExcludeList = [
     project.heroImage,
     project.heroBannerImage,
+    project.heroVideo,
     ...(project.galleryExclude ?? []),
   ]
     .filter((value): value is string => Boolean(value))
@@ -144,27 +145,7 @@ export default async function ProjectDetailPage({
           differently depending on the asset type: video fills the width,
           wide images remain wide, and portrait artwork is centred without
           being cropped to force-fit. */}
-      {isCompactProject ? (
-        // Compact, no large reserved hero area for this project — image
-        // sits inline and the flow continues immediately so the title
-        // appears ~24–40px beneath the header.
-        <div className="w-full px-6 pt-6 md:px-12">
-          {hasHeroImage ? (
-            <div className="mx-auto w-full max-w-[420px]">
-              <div className="relative aspect-[3/4] w-full">
-                <Image
-                  src={project.heroImage}
-                  alt={project.title}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 80vw, 420px"
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          ) : null}
-        </div>
-      ) : (
+      {isCompactProject ? null : (
         <div className="relative -mt-8 w-full overflow-hidden">
           {hasHeroVideo ? (
             <div className="relative h-[36vh] w-full overflow-hidden md:h-[40vh] lg:h-[44vh]">
@@ -173,7 +154,7 @@ export default async function ProjectDetailPage({
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="metadata"
                 poster={hasHeroImage ? project.heroImage : undefined}
                 className="h-full w-full object-cover"
               >
