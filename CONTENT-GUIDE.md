@@ -9,13 +9,28 @@ How to add and edit content on this site without touching any code. Keep this fi
 | What | Where |
 |---|---|
 | A project's text, credits, and links | `content/projects/<slug>.mdx` — one file per project |
-| A project's photos | `public/images/projects/<slug>/` |
+| A project's photo gallery | `public/images/projects/<slug>/` — **just drop files in, no code or frontmatter needed** |
+| The project's hero image | `public/images/projects/<slug>/hero.jpg` (or .png) — the one filename that's reserved |
 | A project's videos | `public/videos/projects/<slug>/` |
 | Which project is the homepage hero | `site.config.ts` → `featuredProjectSlug` |
-| Your email, socials, and the credibility line | `site.config.ts` |
+| Your email, socials, press links, credibility line | `site.config.ts` |
 | Your CV | `public/cv.pdf` — replace the file directly |
 
 `<slug>` is the project's filename without `.mdx` — e.g. the project in `fear-and-faith-ii.mdx` keeps all its images in `public/images/projects/fear-and-faith-ii/`.
+
+---
+
+## Adding photos to a project's gallery (the easy way)
+
+This is the main way images get onto a project page. **Drop image files into `public/images/projects/<slug>/`, rebuild, done.** No frontmatter, no list to maintain.
+
+Rules:
+- Every image in that folder shows up in the gallery **except** a file literally named `hero.*` (that's the hero image, shown separately at the top).
+- Images appear in **alphabetical filename order** — so name them `01-installation.jpg`, `02-detail.jpg`, `03-audience.jpg` if you want to control the order.
+- The layout automatically mixes full-width and two-up rows depending on how many images there are — you don't choose the layout, it adapts.
+- No images yet? The gallery section just doesn't appear. No broken images, no empty boxes.
+
+If you want an image to appear **inline inside the story text** at a specific point (rather than in the automatic gallery below it), use the `<Gallery>` tag directly in the MDX body instead — see "Advanced" below. Keep those images in a subfolder (not the top-level project folder) so they don't also get picked up by the automatic gallery and shown twice.
 
 ---
 
@@ -35,8 +50,8 @@ How to add and edit content on this site without touching any code. Keep this fi
    collaborators: ["Name"]        # optional — omit the line entirely if solo
    year: "2026"
    location: "London"             # optional
-   medium: "Installation"
-   technologies: ["Unreal Engine"] # optional
+   medium: "Installation"         # this is the "project type" shown on cards
+   technologies: ["Unreal Engine"] # optional — detail page only, never shown on cards
    accentColor: "#5F4A6E"         # a colour pulled from the project's own imagery
    summary: "One sentence for cards and search previews."
    heroImage: "/images/projects/experimental-media/hero.jpg"
@@ -45,11 +60,13 @@ How to add and edit content on this site without touching any code. Keep this fi
 
    Everything below the second `---` is the project's story, written as plain paragraphs.
 
-3. **Drop in a hero image.** Put a file at the exact path you wrote in `heroImage` above — e.g. `public/images/projects/experimental-media/hero.jpg`. It'll appear automatically on the homepage (if featured), the Projects archive, and the project's own page. **No image yet?** Leave the frontmatter line as-is anyway — the site shows an elegant tinted placeholder instead of a broken image until the file exists.
+3. **Drop in a hero image and gallery photos.** Put a file at the exact path you wrote in `heroImage` — e.g. `public/images/projects/experimental-media/hero.jpg`. Then drop any other photos into that same folder for the automatic gallery. No image yet? Leave the frontmatter as-is — the site shows a tinted placeholder until the file exists.
 
-4. **Rebuild.** Run `npm run build` (or just `npm run dev` while you're working locally). New `.mdx` files are picked up automatically — there's no separate "publish" or "register" step.
+4. **Rebuild.** Run `npm run build` (or `npm run dev` while working locally). New `.mdx` files are picked up automatically.
 
 That's the whole process. The project now appears everywhere it should, ranked by its `priority` number.
+
+**Note on cards vs. the project page:** the homepage panels and the Projects index only ever show the thumbnail, title, type (medium), location, and year — nothing else, by design. Role, collaborators, technologies, and the full story only appear once someone clicks through to the project's own page.
 
 ---
 
@@ -59,60 +76,63 @@ Open its `.mdx` file, change the frontmatter or the text, save, rebuild. Nothing
 
 ---
 
-## Adding photos, sketches, or process documentation
+## Advanced: inline images and process documentation
 
-Inside a project's `.mdx` file, add a `documentation` list to the frontmatter:
+For a bigger process archive (sketches, research notes, PDFs, audio/video files) that should sit in its own "Documentation" section rather than the main gallery, add a `documentation` list to the frontmatter:
 
 ```yaml
 documentation:
   - type: photo
-    src: "/images/projects/experimental-media/process-1.jpg"
+    src: "/images/projects/experimental-media/process/sketch-1.jpg"
     caption: "Early prototype"
-  - type: sketch
-    src: "/images/projects/experimental-media/sketch-1.jpg"
   - type: document
     src: "/documents/experimental-media/proposal.pdf"
     caption: "Original proposal (PDF)"
 ```
 
-`type` can be `photo`, `sketch`, `drawing`, `video`, `audio`, `document`, or `publication`. Photos/sketches/drawings show as a small gallery under a "Documentation" heading; the rest show as a simple linked list. Same rule as everywhere: drop the file at the path you wrote, and it renders — no file yet, no problem, it just won't show up until it exists (for photos/sketches/drawings, a placeholder holds the spot).
+`type` can be `photo`, `sketch`, `drawing`, `video`, `audio`, `document`, or `publication`. Keep these images in a subfolder (like `process/` above), not the top-level project folder, so they don't also appear in the automatic gallery.
 
----
-
-## Adding a gallery inside the project's story
-
-For a bigger set of images mixed into the writing itself (not just at the bottom), use `<Gallery>` directly in the body text:
+For a single image placed inline inside the story text at a specific point, use `<Gallery>` directly in the MDX body:
 
 ```
 Some paragraph about the process.
 
 <Gallery images={[
-  { src: "/images/projects/experimental-media/shot-1.jpg", caption: "Opening night" },
-  { src: "/images/projects/experimental-media/shot-2.jpg", caption: "Detail" }
+  { src: "/images/projects/experimental-media/story/detail-1.jpg", caption: "Detail" }
 ]} />
 
 More paragraphs after it.
 ```
 
-You don't need to set a colour per image — it automatically uses the project's own `accentColor` for any placeholder unless you specify one.
+Same rule applies — put these in a subfolder so they're not duplicated by the automatic gallery.
 
 ---
 
-## Articles, press, exhibition links, downloads
+## Articles, press, exhibition links, downloads (per-project)
 
-All of these go in one place: the `externalLinks` list in a project's frontmatter. They render together near the bottom of the project page under **Further Reading**.
+Project-specific external links go in that project's frontmatter, under `externalLinks`. They render together near the bottom of the project page under **Further Reading**.
 
 ```yaml
 externalLinks:
-  - label: "The Guardian Nigeria — Feature"
-    url: "https://guardian.ng/..."
   - label: "Exhibition Page"
     url: "https://venue.com/..."
   - label: "Download Programme (PDF)"
     url: "/documents/experimental-media/programme.pdf"
 ```
 
-A press write-up, a downloadable PDF, and a link to the venue's own page are all handled the same simple way — just a label and a URL.
+---
+
+## Press (site-wide, shown on About)
+
+General press about you as an artist — not tied to one project — goes in `site.config.ts` under `press`:
+
+```ts
+press: [
+  { label: "The Guardian Nigeria", url: "https://guardian.ng" },
+],
+```
+
+This renders under the "Press" heading on the About page. Add, edit, or remove entries directly.
 
 ---
 
@@ -124,7 +144,7 @@ Open `site.config.ts`. Change this one line:
 featuredProjectSlug: "fear-and-faith-ii",
 ```
 
-to any other project's slug. The homepage hero, its wall label, and (if set) its background video all update automatically. Nothing else needs editing.
+to any other project's slug. The homepage hero, its wall label, and (if set) its background video all update automatically.
 
 ---
 
@@ -141,64 +161,73 @@ Optional, and only relevant for whichever project is currently featured.
 
 **Until you do this, the homepage shows the hero image instead (or the placeholder, if there's no image either) — nothing is broken by leaving `heroVideo` unset.**
 
-**Performance guidance for the video file itself**, since this plays automatically on every visit:
+**Performance guidance for the video file**, since this autoplays on every visit:
 - Keep it short and loopable — 10–20 seconds is usually enough
 - Export as `.mp4` (H.264), no audio track needed (it plays muted anyway)
-- Aim for under ~8MB — 1080p, moderately compressed, is almost always enough for a background element that's also blurred slightly
-- If you have `ffmpeg` available, a reasonable compression pass looks like:
+- Aim for under ~8MB — the video already gets a blur/darken treatment automatically, so it doesn't need to be pristine quality
+- If you have `ffmpeg` available:
   ```
   ffmpeg -i original.mp4 -vf scale=1920:-2 -c:v libx264 -crf 28 -preset slow -an hero.mp4
   ```
 
-The video automatically gets a dark, legibility-preserving overlay and a subtle blur applied on top — you don't need to pre-edit the footage for that.
+---
+
+## Social icons
+
+`site.config.ts` → `socials` controls which icons show on the Contact page:
+
+```ts
+socials: [
+  { label: "Instagram", url: "https://instagram.com/udo8o" },
+  { label: "LinkedIn", url: "https://linkedin.com/in/david-ogbuehi" },
+  { label: "YouTube", url: "https://youtube.com/@udo8o" },
+],
+```
+
+Editing a URL or removing an entry needs no code changes. **Adding a genuinely new platform** (say, TikTok) does need one small code change — a matching icon has to be added to `components/social-icons.tsx`'s `ICONS` map — since each label needs an icon component behind it. Worth asking for help with that one specific case; everything else here is self-service.
 
 ---
 
 ## Updating your CV
 
-Replace `public/cv.pdf` with a new export. The "Download CV" link on the About page always points to that exact file path, so there's nothing else to update.
+Replace `public/cv.pdf` with a new export. The "Download CV" link on the About page always points to that exact file path.
 
 ---
 
-## Your email, socials, and the credibility line
+## Your email and the credibility line
 
-All in `site.config.ts`:
+Also in `site.config.ts`:
 
 ```ts
 contactEmail: "davidogbuehi00@gmail.com",
-socials: [
-  { label: "Instagram", url: "https://instagram.com/udo8o" },
-],
 credibilityLine: "Southbank Centre · Meltdown Festival · ...",
 ```
-
-Add, remove, or edit entries directly.
 
 ---
 
 ## What you should never need to touch
 
-Everything under `app/`, `components/`, and `lib/` is the site's engine — layout, styling, the logic that turns your `.mdx` files into pages. If a normal content update (a new project, new photos, a schedule change) seems to require editing a `.tsx` or `.ts` file, something's off — that's a sign to ask for help rather than guess.
+Everything under `app/`, `components/`, and `lib/` is the site's engine. If a normal content update (a new project, new photos, a press link) seems to require editing a `.tsx` or `.ts` file, something's off — that's a sign to ask for help rather than guess. The one documented exception is adding a brand-new social platform icon, above.
 
 ---
 
 ## Quick reference: the full frontmatter field list
 
-| Field | Required? | What it does |
-|---|---|---|
-| `title` | Yes | Project title, shown everywhere |
-| `priority` | Yes | Sort order — lower shows first |
-| `status` | Yes | `completed` / `in-progress` / `research` / `experiment` / `sketch` — doesn't affect how it's displayed, just honest record-keeping |
-| `role` | Yes | Your role on the project |
-| `isCollaborative` | Yes | `true` or `false` |
-| `collaborators` | No | List of names/organisations |
-| `year` | Yes | Supports ranges like `"2024–2025"` |
-| `location` | No | Where it happened |
-| `medium` | Yes | e.g. "Immersive installation" |
-| `technologies` | No | List of tools/technologies used |
-| `accentColor` | Yes | A hex colour pulled from the project's own imagery |
-| `summary` | Yes | One sentence, used for cards and search previews |
-| `heroImage` | Yes | Path to the hero photo — fine to set before the file exists |
-| `heroVideo` | No | Path to a background video — only matters if this project is featured |
-| `documentation` | No | List of process photos/sketches/documents — see above |
-| `externalLinks` | No | List of press/exhibition/download links — see above |
+| Field | Required? | Shown on cards? | What it does |
+|---|---|---|---|
+| `title` | Yes | Yes | Project title |
+| `priority` | Yes | — | Sort order — lower shows first |
+| `status` | Yes | No | Record-keeping only, doesn't change how it displays |
+| `role` | Yes | No | Detail page only |
+| `isCollaborative` | Yes | No | Detail page only |
+| `collaborators` | No | No | Detail page only |
+| `year` | Yes | **Yes** | |
+| `location` | No | **Yes** | |
+| `medium` | Yes | **Yes** | Shown as the project's "type" |
+| `technologies` | No | No | Detail page only |
+| `accentColor` | Yes | — | Placeholder tint until a real image exists |
+| `summary` | Yes | No | Cards and search previews only |
+| `heroImage` | Yes | Yes (as thumbnail) | |
+| `heroVideo` | No | — | Only used if this project is featured on Home |
+| `documentation` | No | No | Detail page, "Documentation" section |
+| `externalLinks` | No | No | Detail page, "Further Reading" section |

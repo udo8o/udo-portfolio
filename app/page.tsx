@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { ProjectPanel } from "@/components/project-panel";
-import { PhilosophyInterstitial } from "@/components/philosophy-interstitial";
 import { CredibilityLine } from "@/components/credibility-line";
 import { Reveal } from "@/components/reveal";
 import { getAllProjects } from "@/lib/projects";
@@ -25,17 +24,21 @@ export default function HomePage() {
     <>
       <Hero project={featured} />
 
-      {/* Generous top padding — this is the first "exhibition room"
-          after the hero, and should feel like a deliberate pause, not
-          a continuation of the hero's own rhythm. */}
-      <Reveal delay={DURATION.short} className="px-6 pb-32 pt-48 md:px-12">
+      {/* Featured projects heading — editorial, museum-style */}
+      <Reveal delay={DURATION.short} className="px-6 md:px-12">
+        <h2 className="mx-auto max-w-[1200px] text-center font-mono text-xs uppercase tracking-[0.14em] text-wall-label mb-10 mt-8">
+          FEATURED PROJECTS
+        </h2>
+      </Reveal>
+
+      <Reveal delay={DURATION.short} className="px-6 pb-4 pt-6 md:px-12">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-[2px] bg-hairline md:grid-cols-2">
           {selected.map((project) => (
             <ProjectPanel key={project.slug} project={project} />
           ))}
         </div>
 
-        <div className="mt-16 text-center">
+        <div className="mt-10 text-center">
           <Link
             href="/projects"
             className="font-mono text-xs uppercase tracking-[0.14em] text-wall-label underline decoration-hairline underline-offset-8 transition-colors hover:text-gallery"
@@ -45,13 +48,7 @@ export default function HomePage() {
         </div>
       </Reveal>
 
-      <Reveal delay={DURATION.short} className="py-16">
-        <PhilosophyInterstitial>
-          Some things are felt before they&rsquo;re understood.
-        </PhilosophyInterstitial>
-      </Reveal>
-
-      <Reveal delay={DURATION.short} className="pb-16">
+      <Reveal delay={DURATION.short} className="mt-10 pb-4 md:pb-6 -mb-6">
         <CredibilityLine text={siteConfig.credibilityLine} />
       </Reveal>
     </>

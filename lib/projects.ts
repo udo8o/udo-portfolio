@@ -46,7 +46,18 @@ const frontmatterSchema = z.object({
   accentColor: z.string(),
   summary: z.string(),
   heroImage: z.string(),
+  heroBannerImage: z.string().optional(),
   heroVideo: z.string().optional(),
+  heroLayout: z.enum(["wide", "portrait"]).optional(),
+  videoEmbeds: z
+    .array(
+      z.object({
+        title: z.string().optional(),
+        url: z.string(),
+      })
+    )
+    .optional(),
+  galleryExclude: z.array(z.string()).optional(),
   documentation: z.array(resourceSchema).optional(),
   externalLinks: z.array(externalLinkSchema).optional(),
 });
@@ -65,8 +76,9 @@ export function getAllProjects(): Project[] {
     .readdirSync(PROJECTS_DIR)
     .filter((file) => file.endsWith(".mdx"));
 
-  const projects = files.map((file) => {
-    const raw = fs.readFileSync(path.join(PROJECTS_DIR, file), "utf-8");
+  const projectsWithMeta = files.map((file) => {
+    const filePath = path.join(PROJECTS_DIR, file);
+    const raw = fs.readFileSync(filePath, "utf-8");
     const { data, content } = matter(raw);
 
     const parsed = frontmatterSchema.safeParse(data);
@@ -76,14 +88,29 @@ export function getAllProjects(): Project[] {
       );
     }
 
+    const stat = fs.statSync(filePath);
+
     return {
-      slug: slugFromFilename(file),
-      ...parsed.data,
-      content,
-    } satisfies Project;
+      project: {
+        slug: slugFromFilename(file),
+        ...parsed.data,
+        content,
+      } satisfies Project,
+      mtimeMs: stat.mtimeMs,
+    };
   });
 
-  return projects.sort((a, b) => a.priority - b.priority);
+  // Sort by priority (ascending). When two projects share the same
+  // priority, fall back to file modification time (older first). This
+  // produces a stable, editorial ordering where existing projects keep
+  // their place when new projects with the same priority are added.
+  projectsWithMeta.sort((a, b) => {
+    const pr = a.project.priority - b.project.priority;
+    if (pr !== 0) return pr;
+    return a.mtimeMs - b.mtimeMs;
+  });
+
+  return projectsWithMeta.map((p) => p.project);
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {

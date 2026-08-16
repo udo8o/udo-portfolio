@@ -77,6 +77,9 @@ export interface Project {
    */
   heroImage: string;
 
+  /** Optional large landscape banner shown only on the individual project page. */
+  heroBannerImage?: string;
+
   /**
    * Optional. Path under /public, e.g.
    * "/videos/projects/fear-and-faith-ii/hero.mp4". Only used for
@@ -86,6 +89,12 @@ export interface Project {
    * isn't there yet.
    */
   heroVideo?: string;
+
+  /** Optional project-specific video embeds. Rendered only when present. */
+  videoEmbeds?: { title?: string; url: string }[];
+
+  /** Optional list of filenames to exclude from the auto-discovered gallery. */
+  galleryExclude?: string[];
 
   /** Optional, open-ended — see ProjectResource above. */
   documentation?: ProjectResource[];
@@ -113,4 +122,5 @@ export interface SiteConfig {
   credibilityLine: string;
   contactEmail: string;
   socials: { label: string; url: string }[];
+  press: { label: string; url: string }[];
 }

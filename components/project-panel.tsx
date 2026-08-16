@@ -14,6 +14,12 @@ interface ProjectPanelProps {
  * then, falls back to a gradient tinted with the project's own
  * accentColor, which is the "living palette" placeholder treatment
  * used everywhere on the site that doesn't have real photography yet.
+ *
+ * Metadata line intentionally reduced to type/location/year — the
+ * same restricted field set as the Projects index cards, for
+ * consistency across the site's two catalogue-style card treatments.
+ * Role, collaborators, and technologies live on the project's own
+ * page only.
  */
 export function ProjectPanel({ project }: ProjectPanelProps) {
   const hasImage = fileExists(project.heroImage);
@@ -30,7 +36,8 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
               src={project.heroImage}
               alt={project.title}
               fill
-              sizes="(min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw"
+              quality={90}
               className="object-cover"
             />
             <div
@@ -55,7 +62,12 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
         <h2 className="font-display text-[1.65rem] font-normal text-gallery">
           {project.title}
         </h2>
-        <WallLabel project={project} className="mt-2" />
+        <WallLabel
+          medium={project.medium}
+          location={project.location}
+          year={project.year}
+          className="mt-2"
+        />
       </div>
     </Link>
   );

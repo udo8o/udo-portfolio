@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectRoom } from "@/components/project-room";
+import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { getAllProjects } from "@/lib/projects";
 import { DURATION } from "@/lib/motion";
@@ -15,18 +15,17 @@ export default function ProjectsPage() {
 
   return (
     <div>
-      <div className="px-6 pb-2 pt-4 md:px-12">
-        <h1 className="font-mono text-xs uppercase tracking-[0.14em] text-wall-label">
-          Projects
-        </h1>
-      </div>
+      {/* The Projects page uses the existing nav as the page label.
+          This heading was duplicating the navigation and is intentionally removed. */}
 
-      {/* No filter UI by design — a continuous archive, not a
-          database to query. */}
-      <div className="flex flex-col gap-[2px] bg-hairline">
+      {/* Image-led catalogue grid — two columns on larger screens, one
+          on mobile. No filter UI by design: a continuous archive, not
+          a database to query. Scales to any number of projects,
+          unlike a single stacked column. */}
+      <div className="grid grid-cols-1 gap-x-8 gap-y-16 px-6 py-16 sm:grid-cols-2 md:px-12">
         {projects.map((project) => (
           <Reveal key={project.slug} delay={DURATION.short}>
-            <ProjectRoom project={project} />
+            <ProjectCard project={project} />
           </Reveal>
         ))}
       </div>

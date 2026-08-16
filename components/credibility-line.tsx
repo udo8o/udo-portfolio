@@ -8,7 +8,7 @@ interface CredibilityLineProps {
  */
 export function CredibilityLine({ text }: CredibilityLineProps) {
   return (
-    <div className="px-6 pb-24 text-center font-mono text-xs uppercase tracking-[0.14em] text-wall-label md:px-12">
+    <div className="px-6 pb-8 text-center font-mono text-xs uppercase tracking-[0.14em] text-wall-label md:px-12 md:pb-10">
       {text}
     </div>
   );

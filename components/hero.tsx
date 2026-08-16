@@ -1,9 +1,6 @@
 import Image from "next/image";
-import { WallLabel } from "@/components/wall-label";
 import { DURATION } from "@/lib/motion";
 import { fileExists } from "@/lib/images";
-import fs from "fs";
-import path from "path";
 import type { Project } from "@/lib/types";
 
 interface HeroProps {
@@ -28,24 +25,8 @@ export function Hero({ project }: HeroProps) {
   const hasVideo = fileExists(project.heroVideo);
   const hasImage = fileExists(project.heroImage);
 
-  // Debug logs to diagnose missing hero video. These run on the server.
-  try {
-    const rel = project.heroVideo ? project.heroVideo.replace(/^[/\\]+/, "") : project.heroVideo;
-    const resolved = path.join(process.cwd(), "public", rel || "");
-    const existsAtResolved = rel ? fs.existsSync(resolved) : false;
-    // Use console.warn to make logs obvious in server output.
-    console.warn("[Hero debug]", {
-      heroVideo: project.heroVideo,
-      hasVideo,
-      resolved,
-      existsAtResolved,
-    });
-  } catch (e) {
-    console.warn('[Hero debug] error while logging hero video state', e);
-  }
-
   return (
-    <section className="relative flex min-h-[86vh] flex-col justify-end overflow-hidden px-6 pb-20 pt-16 md:px-12">
+    <section className="relative flex min-h-[74vh] flex-col justify-end overflow-hidden px-6 pb-12 pt-12 md:px-12">
       <div className="absolute inset-0">
         {hasVideo ? (
           <>
@@ -61,13 +42,11 @@ export function Hero({ project }: HeroProps) {
             >
               <source src={project.heroVideo} />
             </video>
-            {/* Dark scrim, heavier at the bottom where the title sits,
-                so typography stays readable over a moving background. */}
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(13,11,10,0.92) 0%, rgba(13,11,10,0.55) 35%, rgba(13,11,10,0.15) 70%, rgba(13,11,10,0.05) 100%)",
+                  "linear-gradient(to top, rgba(13,11,10,0.82) 0%, rgba(13,11,10,0.4) 35%, rgba(13,11,10,0.1) 65%, rgba(13,11,10,0.02) 100%)",
               }}
             />
           </>
@@ -78,14 +57,15 @@ export function Hero({ project }: HeroProps) {
               alt=""
               fill
               priority
-              sizes="100vw"
+              sizes="(min-width: 1200px) 1200px, 100vw"
+              quality={90}
               className="object-cover"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(13,11,10,0.88) 0%, rgba(13,11,10,0.45) 35%, rgba(13,11,10,0.1) 70%, rgba(13,11,10,0.05) 100%)",
+                  "linear-gradient(to top, rgba(13,11,10,0.78) 0%, rgba(13,11,10,0.32) 35%, rgba(13,11,10,0.06) 65%, rgba(13,11,10,0.02) 100%)",
               }}
             />
           </>
@@ -103,20 +83,10 @@ export function Hero({ project }: HeroProps) {
         )}
       </div>
 
-      <div className="relative">
-        <h1
-          className="animate-reveal font-display text-[clamp(2.75rem,9vw,7.25rem)] font-normal leading-[0.98] tracking-[-0.01em] text-gallery"
-          style={{ animationDelay: `${DURATION.short}ms` }}
-        >
-          {project.title}
-        </h1>
-
-        <div
-          className="animate-reveal mt-6"
-          style={{ animationDelay: `${DURATION.base * 1.5}ms` }}
-        >
-          <WallLabel project={project} />
-        </div>
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 text-center">
+        <p className="max-w-[720px] font-display text-[clamp(1.65rem,3vw,2.7rem)] italic leading-[1.2] text-gallery drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
+          Some things are felt before they&apos;re understood.
+        </p>
       </div>
 
       <div

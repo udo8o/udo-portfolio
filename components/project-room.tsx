@@ -29,7 +29,8 @@ export function ProjectRoom({ project }: ProjectRoomProps) {
               src={project.heroImage}
               alt={project.title}
               fill
-              sizes="100vw"
+              sizes="(min-width: 1200px) 1200px, 100vw"
+              quality={90}
               className="object-cover"
             />
             <div

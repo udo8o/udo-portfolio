@@ -15,4 +15,19 @@ export const siteConfig: SiteConfig = {
     { label: "LinkedIn", url: "https://linkedin.com/in/david-ogbuehi" },
     { label: "YouTube", url: "https://youtube.com/@udo8o" },
   ],
+  // NOTE: the BusinessDay NG link below is a verified, real article
+  // URL. The Guardian Nigeria and Culture Custodian pieces are real —
+  // both outlets have published on UDO's work — but a specific
+  // article URL for either couldn't be independently verified, so
+  // these two link to the outlet's homepage rather than a guessed
+  // article path. Swap in the direct article links if you have them
+  // bookmarked; see CONTENT-GUIDE.md.
+  press: [
+    {
+      label: "BusinessDay NG — Building inclusive futures through creative technology",
+      url: "https://businessday.ng/bd-weekender/article/david-ogbuehi-building-inclusive-futures-through-creative-technology/",
+    },
+    { label: "The Guardian Nigeria", url: "https://guardian.ng" },
+    { label: "Culture Custodian", url: "https://culturecustodian.com" },
+  ],
 };

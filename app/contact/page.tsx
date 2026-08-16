@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/reveal";
 import { ContactForm } from "@/components/contact-form";
+import { SocialIcons } from "@/components/social-icons";
 import { siteConfig } from "@/site.config";
 import { DURATION } from "@/lib/motion";
 
@@ -26,18 +27,8 @@ export default function ContactPage() {
           </a>
         </Reveal>
 
-        <Reveal delay={DURATION.short} className="mt-8 flex gap-6">
-          {siteConfig.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs uppercase tracking-[0.14em] text-wall-label transition-colors hover:text-gallery"
-            >
-              {social.label}
-            </a>
-          ))}
+        <Reveal delay={DURATION.short} className="mt-8">
+          <SocialIcons socials={siteConfig.socials} />
         </Reveal>
 
         <Reveal delay={DURATION.short} className="mt-20 border-t border-hairline pt-12">

@@ -33,6 +33,7 @@ export function Gallery({ images }: GalleryProps) {
                   alt={image.caption ?? ""}
                   fill
                   sizes="(min-width: 640px) 50vw, 100vw"
+                  quality={90}
                   className="object-cover"
                 />
               ) : (
