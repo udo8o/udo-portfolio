@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   },
   description:
     "UDO is a multidisciplinary artist and creative technologist working across immersive installation, music, and embodied technology.",
+  icons: {
+    icon: "/favicon.png",
+  },
 };
 
 export const viewport: Viewport = {
