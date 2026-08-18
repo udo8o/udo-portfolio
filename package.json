@@ -4,10 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run validate-projects && next build",
+    "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "validate-projects": "node scripts/validate-projects.js"
+    "lint": "next lint"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.1.1",

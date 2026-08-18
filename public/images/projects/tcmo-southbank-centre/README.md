@@ -2,7 +2,7 @@ Place media for the "TCMO × Southbank Centre" project in this folder.
 
 Required files (to be added by the content editor):
 
-- poster.jpg (used as the project hero image and as the thumbnail on the Projects index)
+- southbankposter.jpg (used as the project hero image and as the thumbnail on the Projects index)
 
 Optional gallery images (automatically discovered and displayed in the project gallery):
 - 01.jpg
@@ -22,5 +22,5 @@ Optional gallery images (automatically discovered and displayed in the project g
 - 15.jpg
 
 Notes:
-- Do NOT include poster.jpg inside the gallery; it is excluded by the project's frontmatter (galleryExclude).
+- Do NOT include southbankposter.jpg inside the gallery; it is excluded by the project's frontmatter (galleryExclude).
 - Add files using the exact filenames listed above. The site discovers images at build time; rebuild or restart the dev server after adding files.

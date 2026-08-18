@@ -1,11 +1,11 @@
 # Far Away project assets
 
-- POSTER.jpg → Project thumbnail
+- POSTER.png → Project thumbnail
 - HERO.jpg → Hero banner
 - HERO.mp4 → Optional hero video
 - 01.jpg onwards → Gallery images
 
 Gallery automatically excludes:
-- POSTER.jpg
+- POSTER.png
 - HERO.jpg
 - HERO.mp4

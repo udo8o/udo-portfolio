@@ -1,11 +1,11 @@
 # Degenerations project assets
 
-- POSTER.jpg → Project thumbnail
+- DEGENERATIONS.JPG → Project thumbnail
 - HERO.jpg → Hero banner
-- HERO.mp4 → Optional hero video
+- DEGENERATIONS.mp4 → Optional hero video
 - 01.jpg onwards → Gallery images
 
 Gallery automatically excludes:
-- POSTER.jpg
+- DEGENERATIONS.JPG
 - HERO.jpg
-- HERO.mp4
+- DEGENERATIONS.mp4
