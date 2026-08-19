@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LazyVideo } from "@/components/lazy-video";
 import { DURATION } from "@/lib/motion";
 import { fileExists } from "@/lib/images";
 import type { Project } from "@/lib/types";
@@ -30,17 +31,18 @@ export function Hero({ project }: HeroProps) {
       <div className="absolute inset-0">
         {hasVideo ? (
           <>
-            <video
+            <LazyVideo
+              src={project.heroVideo ?? ""}
+              poster={hasImage ? project.heroImage : undefined}
               autoPlay
               loop
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               className="h-full w-full object-cover"
               style={{ filter: "blur(3px) brightness(0.7) saturate(0.85)" }}
-            >
-              <source src={project.heroVideo} />
-            </video>
+              forceLoad
+            />
             <div
               className="absolute inset-0"
               style={{
@@ -57,7 +59,7 @@ export function Hero({ project }: HeroProps) {
               fill
               priority
               sizes="(min-width: 1200px) 1200px, 100vw"
-              quality={90}
+              quality={75}
               className="object-cover"
             />
             <div

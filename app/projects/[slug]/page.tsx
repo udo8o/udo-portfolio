@@ -9,6 +9,7 @@ import { ProjectGallery } from "@/components/project-gallery";
 import { AudioEmbed } from "@/components/mdx/audio-embed";
 import { VideoEmbed } from "@/components/mdx/video-embed";
 import { DocumentationShelf } from "@/components/documentation-shelf";
+import { YouTubeEmbed } from "@/components/youtube-embed";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 import { fileExists, getProjectGalleryImages, isPortrait } from "@/lib/images";
 import type { Project } from "@/lib/types";
@@ -169,7 +170,7 @@ export default async function ProjectDetailPage({
                 fill
                 priority
                 sizes="100vw"
-                quality={90}
+                quality={75}
                 className="object-cover"
               />
             </div>
@@ -183,7 +184,7 @@ export default async function ProjectDetailPage({
                     fill
                     priority
                     sizes="(max-width: 768px) 80vw, 420px"
-                    quality={90}
+                    quality={75}
                     className="object-contain"
                   />
                 </div>
@@ -196,7 +197,7 @@ export default async function ProjectDetailPage({
                   fill
                   priority
                   sizes="100vw"
-                  quality={90}
+                  quality={75}
                   className="object-cover"
                 />
               </div>
@@ -228,18 +229,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1200px] px-6 md:px-12">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {videoEmbeds.map((embed) => (
-              <figure key={embed.url} className="overflow-hidden">
-                <div className="aspect-video overflow-hidden border border-hairline bg-black/20">
-                  <iframe
-                    src={embed.url}
-                    title={embed.title ?? project.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="h-full w-full"
-                  />
-                </div>
-              </figure>
+              <YouTubeEmbed key={embed.url} url={embed.url} title={embed.title ?? project.title} />
             ))}
           </div>
         </div>

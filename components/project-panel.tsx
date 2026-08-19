@@ -36,8 +36,8 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
               src={project.heroImage}
               alt={project.title}
               fill
-              sizes="(min-width: 1200px) 600px, (min-width: 768px) 50vw, 100vw"
-              quality={90}
+              sizes="(min-width: 1200px) 50vw, (min-width: 768px) 50vw, 100vw"
+              quality={75}
               className="object-cover"
             />
             <div

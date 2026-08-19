@@ -32,8 +32,9 @@ export function Gallery({ images }: GalleryProps) {
                   src={image.src}
                   alt={image.caption ?? ""}
                   fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  quality={90}
+                  sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 100vw"
+                  quality={75}
+                  loading="lazy"
                   className="object-cover"
                 />
               ) : (

@@ -68,8 +68,9 @@ export function ProjectGalleryLightbox({ images, alt }: ProjectGalleryLightboxPr
                 alt={alt}
                 fill
                 sizes="(min-width: 1280px) 16vw, (min-width: 900px) 25vw, (min-width: 640px) 33vw, 50vw"
+                quality={75}
+                loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                unoptimized
               />
             </button>
           ))}
@@ -112,8 +113,9 @@ export function ProjectGalleryLightbox({ images, alt }: ProjectGalleryLightboxPr
                   alt={alt}
                   width={1200}
                   height={900}
+                  quality={75}
+                  sizes="min(90vw, 1100px)"
                   className="max-h-[82vh] w-auto object-contain transition-opacity duration-200"
-                  unoptimized
                 />
               </div>
               <button
