@@ -33,7 +33,7 @@ export function Hero({ project }: HeroProps) {
           <>
             <LazyVideo
               src={project.heroVideo ?? ""}
-              poster={hasImage ? project.heroImage : undefined}
+              poster="/videos/projects/fear-and-faith-ii/Hero.jpg"
               autoPlay
               loop
               muted
