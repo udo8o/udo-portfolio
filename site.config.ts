@@ -27,7 +27,13 @@ export const siteConfig: SiteConfig = {
       label: "BusinessDay NG — Building inclusive futures through creative technology",
       url: "https://businessday.ng/bd-weekender/article/david-ogbuehi-building-inclusive-futures-through-creative-technology/",
     },
-    { label: "The Guardian Nigeria", url: "https://guardian.ng" },
-    { label: "Culture Custodian", url: "https://culturecustodian.com" },
+    {
+      label: "Ogbeuhi champions inclusive art through immersive technology",
+      url: "https://guardian.ng/news/ogbuehi-champions-inclusive-art-through-immersive-technology/",
+    },
+    {
+      label: "Feel the future: How UDO is engineering a new reality for live music",
+      url: "https://culturecustodian.com/feel-the-future-how-udo-is-engineering-a-new-reality-for-live-music/",
+    },
   ],
 };
