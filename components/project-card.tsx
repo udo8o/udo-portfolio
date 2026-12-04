@@ -6,6 +6,7 @@ import type { Project } from "@/lib/types";
 
 interface ProjectCardProps {
   project: Project;
+  priority?: boolean;
 }
 
 /**
@@ -20,19 +21,24 @@ interface ProjectCardProps {
  * text-on-image treatment used for the homepage's single/paired
  * panels, which only have one or two images to carry at a time.
  */
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   const hasImage = fileExists(project.heroImage);
 
   return (
-    <Link href={`/projects/${project.slug}`} className="group block">
+    <Link
+      href={`/projects/${project.slug}`}
+      prefetch={false}
+      className="group block"
+    >
       <div className="relative aspect-[4/5] overflow-hidden">
         {hasImage ? (
           <Image
             src={project.heroImage}
             alt={project.title}
             fill
-            sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)"
             quality={75}
+            priority={priority}
             className="object-cover transition-[filter] duration-600 group-hover:brightness-110"
           />
         ) : (

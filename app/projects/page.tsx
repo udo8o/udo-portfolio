@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { getAllProjects } from "@/lib/projects";
-import { DURATION } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -23,9 +22,9 @@ export default function ProjectsPage() {
           a database to query. Scales to any number of projects,
           unlike a single stacked column. */}
       <div className="grid grid-cols-1 gap-x-8 gap-y-16 px-6 py-16 sm:grid-cols-2 md:px-12">
-        {projects.map((project) => (
-          <Reveal key={project.slug} delay={DURATION.short}>
-            <ProjectCard project={project} />
+        {projects.map((project, index) => (
+          <Reveal key={project.slug}>
+            <ProjectCard project={project} priority={index === 0} />
           </Reveal>
         ))}
       </div>
