@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/reveal";
 import { SocialIcons } from "@/components/social-icons";
 import { siteConfig } from "@/site.config";
-import { DURATION } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,7 +12,7 @@ export default function ContactPage() {
   return (
     <div className="flex min-h-[80vh] items-center justify-center px-6 py-24 md:px-16">
       <div className="mx-auto w-full max-w-[680px]">
-        <Reveal delay={DURATION.short}>
+        <div className="animate-reveal">
           <div className="flex flex-col items-center text-center">
             <h1 className="font-mono text-xs uppercase tracking-[0.14em] text-wall-label">
               Get in touch
@@ -29,7 +27,7 @@ export default function ContactPage() {
               <SocialIcons socials={siteConfig.socials} />
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </div>
   );
