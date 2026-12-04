@@ -10,6 +10,7 @@ import { AudioEmbed } from "@/components/mdx/audio-embed";
 import { VideoEmbed } from "@/components/mdx/video-embed";
 import { DocumentationShelf } from "@/components/documentation-shelf";
 import { YouTubeEmbed } from "@/components/youtube-embed";
+import { ExternalLinks } from "@/components/external-links";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 import { fileExists, getProjectGalleryImages, isPortrait } from "@/lib/images";
 import type { Project } from "@/lib/types";
@@ -241,20 +242,12 @@ export default async function ProjectDetailPage({
         </div>
       </div>
 
-      {project.externalLinks && project.externalLinks.length > 0 ? (
-        <div className="mx-auto max-w-[1200px] px-6 pt-8 md:px-12">
-          <div className="flex justify-center">
-            <Link
-              href={project.externalLinks[0].url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center font-sans text-[1.05rem] text-gallery/90 underline decoration-hairline underline-offset-4 transition-colors hover:text-gallery"
-            >
-              {project.externalLinks[0].label} ↗
-            </Link>
-          </div>
-        </div>
-      ) : null}
+      <div className="mx-auto max-w-[1200px] px-6 md:px-12">
+        <ExternalLinks
+          links={project.externalLinks}
+          heading={project.externalLinksHeading}
+        />
+      </div>
 
       <div className="mx-auto max-w-[1200px] px-6 pt-8 md:px-12">
         <ProjectGallery slug={project.slug} alt={project.title} exclude={galleryExcludeList} />

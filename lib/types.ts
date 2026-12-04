@@ -112,6 +112,7 @@ export interface Project {
    * Reading" near the bottom of the project page.
    */
   externalLinks?: { label: string; url: string }[];
+  externalLinksHeading?: string;
 
   /** The raw MDX source, compiled at render time. */
   content: string;

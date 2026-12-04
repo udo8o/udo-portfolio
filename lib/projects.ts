@@ -60,6 +60,7 @@ const frontmatterSchema = z.object({
   galleryExclude: z.array(z.string()).optional(),
   documentation: z.array(resourceSchema).optional(),
   externalLinks: z.array(externalLinkSchema).optional(),
+  externalLinksHeading: z.string().optional(),
 });
 
 function slugFromFilename(filename: string): string {

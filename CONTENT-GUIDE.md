@@ -26,7 +26,7 @@ This is the main way images get onto a project page. **Drop image files into `pu
 
 Rules:
 - Every image in that folder shows up in the gallery **except** a file literally named `hero.*` (that's the hero image, shown separately at the top).
-- Images appear in **alphabetical filename order** — so name them `01-installation.jpg`, `02-detail.jpg`, `03-audience.jpg` if you want to control the order.
+- Images appear in **natural filename order** — numbered names such as `photo1.jpg`, `photo2.jpg`, and `photo10.jpg` stay in numeric order. Prefixes like `01-`, `02-`, `03-` also work.
 - The layout automatically mixes full-width and two-up rows depending on how many images there are — you don't choose the layout, it adapts.
 - No images yet? The gallery section just doesn't appear. No broken images, no empty boxes.
 
@@ -110,7 +110,7 @@ Same rule applies — put these in a subfolder so they're not duplicated by the 
 
 ## Articles, press, exhibition links, downloads (per-project)
 
-Project-specific external links go in that project's frontmatter, under `externalLinks`. They render together near the bottom of the project page under **Further Reading**.
+Project-specific external links go in that project's frontmatter, under `externalLinks`. They render together near the bottom of the project page under **Further Reading**, or under a custom `externalLinksHeading` when provided.
 
 ```yaml
 externalLinks:
@@ -231,3 +231,4 @@ Everything under `app/`, `components/`, and `lib/` is the site's engine. If a no
 | `heroVideo` | No | — | Only used if this project is featured on Home |
 | `documentation` | No | No | Detail page, "Documentation" section |
 | `externalLinks` | No | No | Detail page, "Further Reading" section |
+| `externalLinksHeading` | No | No | Optional custom heading for external links |

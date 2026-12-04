@@ -46,16 +46,12 @@ const GALLERY_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
 
 /**
  * Scans public/images/projects/<slug>/ and returns every image file in
- * it, sorted alphabetically, EXCLUDING any file named "hero.*" (that's
- * reserved for the explicit heroImage field). This is the whole
- * mechanism behind "drop files in the folder, no code changes" — there
- * is no separate registry or frontmatter list for the main gallery.
+ * it, sorted alphabetically with numeric segments, excluding any file
+ * named "hero.*" (reserved for the explicit heroImage field). This is
+ * the whole "drop files in the folder, no code changes" mechanism.
  *
- * Sorted alphabetically so a content editor can control display order
- * with filename prefixes (01-, 02-, ...) without needing to touch
- * anything else. Returns an empty array (not a placeholder) if the
- * folder doesn't exist or is empty — the caller decides whether that
- * means "render nothing" or "show a placeholder."
+ * Numeric segments keep numbered files such as 1, 2, ... 10 in natural
+ * order. Returns an empty array if the folder doesn't exist or is empty.
  */
 export function getProjectGalleryImages(slug: string, exclude: string[] = []): string[] {
   const dir = path.join(process.cwd(), "public", "images", "projects", slug);
@@ -68,7 +64,8 @@ export function getProjectGalleryImages(slug: string, exclude: string[] = []): s
     .filter((file) => GALLERY_EXTENSIONS.includes(path.extname(file).toLowerCase()))
     .filter((file) => !/^hero\./i.test(file))
     .filter((file) => !excluded.has(file.toLowerCase()))
-    .sort()
+    .sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+    )
     .map((file) => `/images/projects/${slug}/${file}`);
 }
-
