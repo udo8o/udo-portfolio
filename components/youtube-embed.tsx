@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 interface YouTubeEmbedProps {
   url: string;
@@ -25,35 +25,15 @@ function getYouTubeVideoId(url: string): string | null {
 }
 
 export function YouTubeEmbed({ url, title }: YouTubeEmbedProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   const videoId = useMemo(() => getYouTubeVideoId(url), [url]);
   const thumbnailUrl = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : undefined;
 
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const node = containerRef.current;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const active = shouldLoad || hasInteracted;
+  const active = hasInteracted;
 
   return (
-    <figure ref={containerRef} className="overflow-hidden">
+    <figure className="overflow-hidden">
       <div className="relative aspect-video overflow-hidden border border-hairline bg-black/20">
         {!active && thumbnailUrl ? (
           <button
@@ -65,6 +45,8 @@ export function YouTubeEmbed({ url, title }: YouTubeEmbedProps) {
             <img
               src={thumbnailUrl}
               alt={title}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-black/15" />

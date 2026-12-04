@@ -23,6 +23,40 @@ export function fileExists(publicPath?: string): boolean {
   }
 }
 
+export function getResponsiveImageSourceSet(
+  candidates: string[]
+): string | undefined {
+  const existingCandidates = candidates.filter(fileExists);
+  if (existingCandidates.length === 0) return undefined;
+
+  return existingCandidates
+    .map((candidate) => {
+      const fullPath = path.join(process.cwd(), "public", candidate.replace(/^[/\\]+/, ""));
+      const dimensions = sizeOf(fs.readFileSync(fullPath));
+      return dimensions.width ? `${candidate} ${dimensions.width}w` : undefined;
+    })
+    .filter((candidate): candidate is string => Boolean(candidate))
+    .join(", ");
+}
+
+function getProjectImageSourceSet(
+  slug: string,
+  name: "thumbnail" | "hero-banner"
+): string | undefined {
+  return getResponsiveImageSourceSet([
+    `/images/projects/${slug}/${name}-640.webp`,
+    `/images/projects/${slug}/${name}.webp`,
+  ]);
+}
+
+export function getProjectThumbnailSourceSet(slug: string): string | undefined {
+  return getProjectImageSourceSet(slug, "thumbnail");
+}
+
+export function getProjectHeroBannerSourceSet(slug: string): string | undefined {
+  return getProjectImageSourceSet(slug, "hero-banner");
+}
+
 /**
  * Return true when the image at publicPath has a taller-than-wide aspect
  * ratio. Uses the image-size package to inspect the file synchronously at
@@ -62,7 +96,8 @@ export function getProjectGalleryImages(slug: string, exclude: string[] = []): s
   return fs
     .readdirSync(dir)
     .filter((file) => GALLERY_EXTENSIONS.includes(path.extname(file).toLowerCase()))
-    .filter((file) => !/^hero\./i.test(file))
+    .filter((file) => !/^hero(?:[-.]|$)/i.test(file))
+    .filter((file) => !/^thumbnail(?:[-.]|$)/i.test(file))
     .filter((file) => !excluded.has(file.toLowerCase()))
     .sort((a, b) =>
       a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })

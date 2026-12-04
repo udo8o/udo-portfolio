@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { WallLabel } from "@/components/wall-label";
-import { fileExists } from "@/lib/images";
+import { fileExists, getProjectThumbnailSourceSet } from "@/lib/images";
 import type { Project } from "@/lib/types";
 
 interface ProjectPanelProps {
@@ -32,12 +32,11 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
       <div className="absolute inset-0">
         {hasImage ? (
           <>
-            <Image
+            <ResponsiveImage
+              sourceSet={getProjectThumbnailSourceSet(project.slug)}
               src={project.heroImage}
               alt={project.title}
-              fill
               sizes="(min-width: 1200px) 50vw, (min-width: 768px) 50vw, 100vw"
-              quality={75}
               className="object-cover"
             />
             <div

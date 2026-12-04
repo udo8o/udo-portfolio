@@ -33,15 +33,15 @@ export function Hero({ project }: HeroProps) {
           <>
             <LazyVideo
               src={project.heroVideo ?? ""}
-              poster="/videos/projects/fear-and-faith-ii/Hero.jpg"
+              poster="/videos/projects/fear-and-faith-ii/Hero.webp"
               autoPlay
               loop
               muted
               playsInline
               preload="metadata"
+              deferLoad
               className="h-full w-full object-cover"
               style={{ filter: "blur(3px) brightness(0.7) saturate(0.85)" }}
-              forceLoad
             />
             <div
               className="absolute inset-0"

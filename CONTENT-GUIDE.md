@@ -25,7 +25,7 @@ How to add and edit content on this site without touching any code. Keep this fi
 This is the main way images get onto a project page. **Drop image files into `public/images/projects/<slug>/`, rebuild, done.** No frontmatter, no list to maintain.
 
 Rules:
-- Every image in that folder shows up in the gallery **except** a file literally named `hero.*` (that's the hero image, shown separately at the top).
+- Every image in that folder shows up in the gallery except `hero.*`, `hero-*`, and `thumbnail*` files. Those names are reserved for hero and pre-generated card/banner image variants.
 - Images appear in **natural filename order** — numbered names such as `photo1.jpg`, `photo2.jpg`, and `photo10.jpg` stay in numeric order. Prefixes like `01-`, `02-`, `03-` also work.
 - The layout automatically mixes full-width and two-up rows depending on how many images there are — you don't choose the layout, it adapts.
 - No images yet? The gallery section just doesn't appear. No broken images, no empty boxes.

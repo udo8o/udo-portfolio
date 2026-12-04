@@ -48,8 +48,16 @@ const config: Config = {
       },
       keyframes: {
         reveal: {
-          from: { opacity: "0", filter: "blur(10px)" },
-          to: { opacity: "1", filter: "blur(0px)" },
+          from: {
+            opacity: "0.86",
+            filter: "blur(1px)",
+            transform: "translateY(4px)",
+          },
+          to: {
+            opacity: "1",
+            filter: "blur(0px)",
+            transform: "translateY(0)",
+          },
         },
         "fade-in": {
           from: { opacity: "0" },

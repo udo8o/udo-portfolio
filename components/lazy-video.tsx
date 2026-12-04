@@ -14,6 +14,7 @@ interface LazyVideoProps {
   className?: string;
   style?: React.CSSProperties;
   forceLoad?: boolean;
+  deferLoad?: boolean;
 }
 
 export function LazyVideo({
@@ -28,11 +29,30 @@ export function LazyVideo({
   className = "",
   style,
   forceLoad = false,
+  deferLoad = false,
 }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement | null>(null);
-  const [shouldLoad, setShouldLoad] = useState(forceLoad);
+  const [shouldLoad, setShouldLoad] = useState(forceLoad && !deferLoad);
 
   useEffect(() => {
+    if (deferLoad && !shouldLoad) {
+      let timer: number | undefined;
+      const scheduleLoad = () => {
+        timer = window.setTimeout(() => setShouldLoad(true), 1000);
+      };
+
+      if (document.readyState === "complete") {
+        scheduleLoad();
+      } else {
+        window.addEventListener("load", scheduleLoad, { once: true });
+      }
+
+      return () => {
+        window.removeEventListener("load", scheduleLoad);
+        if (timer !== undefined) window.clearTimeout(timer);
+      };
+    }
+
     if (forceLoad || shouldLoad) return;
 
     const node = ref.current;
@@ -50,12 +70,12 @@ export function LazyVideo({
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [forceLoad, shouldLoad]);
+  }, [deferLoad, forceLoad, shouldLoad]);
 
   return (
     <video
       ref={ref}
-      src={src}
+      src={shouldLoad ? src : undefined}
       poster={poster}
       autoPlay={autoPlay}
       loop={loop}

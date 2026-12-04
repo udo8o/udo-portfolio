@@ -11,8 +11,15 @@ import { VideoEmbed } from "@/components/mdx/video-embed";
 import { DocumentationShelf } from "@/components/documentation-shelf";
 import { YouTubeEmbed } from "@/components/youtube-embed";
 import { ExternalLinks } from "@/components/external-links";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
-import { fileExists, getProjectGalleryImages, isPortrait } from "@/lib/images";
+import {
+  fileExists,
+  getProjectGalleryImages,
+  getProjectHeroBannerSourceSet,
+  getProjectThumbnailSourceSet,
+  isPortrait,
+} from "@/lib/images";
 import type { Project } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -165,28 +172,26 @@ export default async function ProjectDetailPage({
             </div>
           ) : hasHeroBanner ? (
             <div className="relative h-[36vh] w-full overflow-hidden md:h-[40vh] lg:h-[44vh]">
-              <Image
+              <ResponsiveImage
                 src={project.heroBannerImage!}
                 alt={project.title}
-                fill
-                priority
                 sizes="100vw"
-                quality={75}
                 className="object-cover"
+                priority
+                sourceSet={getProjectHeroBannerSourceSet(project.slug)}
               />
             </div>
           ) : hasHeroImage ? (
             isPortraitHero ? (
               <div className="flex justify-center bg-black/10 px-6 py-8 md:px-12">
                 <div className="relative h-[70vh] w-auto max-w-[420px] overflow-hidden">
-                  <Image
+                  <ResponsiveImage
                     src={project.heroImage}
                     alt={project.title}
-                    fill
                     priority
                     sizes="(max-width: 768px) 80vw, 420px"
-                    quality={75}
                     className="object-contain"
+                    sourceSet={getProjectThumbnailSourceSet(project.slug)}
                   />
                 </div>
               </div>

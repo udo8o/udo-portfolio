@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { WallLabel } from "@/components/wall-label";
-import { fileExists } from "@/lib/images";
+import { fileExists, getProjectThumbnailSourceSet } from "@/lib/images";
 import type { Project } from "@/lib/types";
 
 interface ProjectCardProps {
@@ -32,12 +32,11 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
     >
       <div className="relative aspect-[4/5] overflow-hidden">
         {hasImage ? (
-          <Image
+          <ResponsiveImage
+            sourceSet={getProjectThumbnailSourceSet(project.slug)}
             src={project.heroImage}
             alt={project.title}
-            fill
             sizes="(min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)"
-            quality={75}
             priority={priority}
             className="object-cover transition-[filter] duration-600 group-hover:brightness-110"
           />

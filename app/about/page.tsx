@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Reveal } from "@/components/reveal";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { WallLabel } from "@/components/wall-label";
 import { DURATION } from "@/lib/motion";
+import { getResponsiveImageSourceSet } from "@/lib/images";
 import { siteConfig } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -41,11 +42,13 @@ export default function AboutPage() {
           <div className="relative h-full w-full" style={{
             background: "radial-gradient(ellipse 70% 60% at 40% 25%, rgba(140,110,90,0.22), transparent 60%), #0D0B0A",
           }}>
-            <Image
+            <ResponsiveImage
               src="/images/about/aboutphoto.png"
               alt="UDO portrait"
-              fill
               sizes="(max-width: 768px) 80vw, 420px"
+              sourceSet={getResponsiveImageSourceSet([
+                "/images/about/aboutphoto-640.webp",
+              ])}
               className="object-cover object-top"
             />
           </div>
